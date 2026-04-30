@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCK GUESS ULTRA</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🔒 ЭКРАН ВХОДА */
+.login-screen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(2,6,23,0.98);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.login-box {
+  background: rgba(255,255,255,0.05);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 50px rgba(168,85,247,0.4);
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.login-box input {
+  display: block;
+  width: 250px;
+  margin: 10px auto;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+
+.login-box button {
+  margin-top: 10px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  background: white;
+  color: black;
+  transform: scale(1.1);
+}
+
+/* 💜 glow фон */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 700px;
+  height: 700px;
+  filter: blur(120px);
+}
+
+body::before {
+  background: radial-gradient(circle, rgba(168,85,247,0.25), transparent);
+  top: -150px;
+  left: -150px;
+}
+
+body::after {
+  background: radial-gradient(circle, rgba(168,85,247,0.2), transparent);
+  bottom: -150px;
+  right: -150px;
+}
+
+/* 🟣 курсор */
+.cursor-glow {
+  position: fixed;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(168,85,247,0.35), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  filter: blur(30px);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.hero img {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  filter: brightness(0.6);
+  transition: 0.2s;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+}
+
+h1 {
+  font-size: 56px;
+  margin-bottom: 30px;
+  letter-spacing: 3px;
+}
+
+/* 🔥 кнопки */
+.download-btn {
+  width: 90%;
+  max-width: 420px;
+  padding: 20px;
+  font-size: 20px;
+  color: white;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.download-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.12);
+  box-shadow: 0 0 40px rgba(168,85,247,0.9);
+}
+
+/* NEWS */
+.container {
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.news {
+  max-width: 700px;
+  padding: 30px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.05);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.6s;
+}
+
+.news:hover {
+  transform: scale(1.03);
+}
+
+.news p {
+  color: #cbd5f5;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+}
+
+/* ✨ АНИМАЦИЯ ВЫХОДА */
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 ВХОД -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h2>🔒 Вход</h2>
+
+    <input type="text" id="login" placeholder="Логин">
+    <input type="password" id="password" placeholder="Пароль">
+
+    <button onclick="checkLogin()">Войти</button>
+    <button onclick="goTelegram()">Наш Telegram</button>
+  </div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<section class="hero">
+<img src="0.png" id="bg">
+
+<div class="hero-content">
+<h1>
+<span>BLOCK GUESS</span><br>
+<span>ULTRA</span>
+</h1>
+
+<button class="download-btn" onclick="downloadFile()">Скачать</button>
+<button class="download-btn" onclick="openSocial()">Соцсети</button>
+</div>
+</section>
+
+<div class="container">
+<div class="news">
+<h2>Об игре</h2>
+<p>
+BLOCK GUESS ULTRA — это уникальная игра, сочетающая в себе логику,
+внимательность и элементы программирования. Игроку предстоит
+угадывать блоки, анализировать подсказки и принимать быстрые решения.
+</p>
+</div>
+</div>
+
+<div class="container">
+<div class="news">
+<h2>Обновления</h2>
+
+<p>🔧 В разработке: внутриигровой магазин, новые игровые режимы и система улучшений.</p>
+
+<p>💻 В ближайших обновлениях появится терминал — игроки смогут взаимодействовать с игрой через команды.</p>
+
+<p>🎮 Планируется добавление уникальных уровней и усложнённых механик.</p>
+
+<p>⚡ Игра активно развивается — следите за обновлениями!</p>
+
+</div>
+</div>
+
+<footer>
+© 2026 BLOCK GUESS ULTRA<br>
+Разработчик: MP4Minint
+</footer>
+
+<script>
+function checkLogin() {
+  const login = document.getElementById('login').value;
+  const pass = document.getElementById('password').value;
+  const btn = document.querySelector('.login-box button');
+
+  btn.innerText = "Проверка...";
+
+  setTimeout(() => {
+    if (login === "Admin" && pass === "508973") {
+      const screen = document.getElementById('loginScreen');
+
+      screen.style.animation = "fadeOut 0.8s ease forwards";
+
+      setTimeout(() => {
+        screen.style.display = "none";
+      }, 800);
+
+    } else {
+      alert("Неверный логин или пароль");
+      btn.innerText = "Войти";
+    }
+  }, 500);
+}
+
+function goTelegram() {
+  window.open('https://t.me/BLOCK_GUESS_ULTRA7');
+}
+
+function openSocial() {
+  const choice = confirm("Открыть Telegram?\nОК = Telegram\nОтмена = VK");
+
+  if (choice) {
+    window.open('https://t.me/BLOCK_GUESS_ULTRA7');
+  } else {
+    window.open('https://vk.ru/club237077950');
+  }
+}
+
+function downloadFile() {
+  const link = document.createElement('a');
+  link.href = 'files/game.zip';
+  link.click();
+}
+
+/* 🖱 курсор */
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+/* ⌨ ENTER */
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    checkLogin();
+  }
+});
+
+/* ✨ появление блоков */
+const newsBlocks = document.querySelectorAll('.news');
+
+window.addEventListener('scroll', () => {
+  newsBlocks.forEach(block => {
+    const pos = block.getBoundingClientRect().top;
+    if (pos < window.innerHeight - 100) {
+      block.style.opacity = 1;
+      block.style.transform = 'translateY(0)';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
